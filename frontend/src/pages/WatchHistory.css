@@ -1,0 +1,131 @@
+.watch-history-page {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 36px 20px 64px;
+    color: var(--text-primary, #0f172a);
+}
+
+.watch-history-page h1 {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.watch-history-subtitle {
+    color: var(--text-secondary, #475569);
+    margin-bottom: 24px;
+}
+
+.watch-history-list {
+    display: grid;
+    gap: 16px;
+}
+
+.watch-history-card {
+    display: flex;
+    gap: 18px;
+    padding: 16px;
+    background: var(--bg-surface, #ffffff);
+    border: 1px solid var(--border-subtle, #e2e8f0);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    align-items: flex-start;
+}
+
+.watch-history-card img {
+    width: 220px;
+    max-width: 40%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #0f172a;
+    flex-shrink: 0;
+}
+
+.watch-history-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.watch-history-info h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.watch-history-info p,
+.watch-history-info small {
+    color: var(--text-secondary, #475569);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.watch-history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.watch-history-actions a,
+.watch-history-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+.watch-history-actions a {
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    color: #ffffff;
+}
+
+.watch-history-actions button {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+}
+
+.watch-history-error {
+    color: #be123c;
+    background: #fff1f2;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+    .watch-history-page {
+        padding: 20px 14px 40px;
+    }
+
+    .watch-history-card {
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .watch-history-card img {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .watch-history-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .watch-history-actions a,
+    .watch-history-actions button {
+        width: 100%;
+        min-height: 44px;
+    }
+}
