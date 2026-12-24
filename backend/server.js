@@ -38,15 +38,18 @@ const app = express();
 app.set("trust proxy", 1);
 app.use(securityHeaders);
 
-// Configurable CORS origin (comma-separated list supported)
+// Configurable CORS origin (comma-separated list supported; trailing slashes stripped)
 const allowedOrigins = process.env.CORS_ORIGIN
-    ? process.env.CORS_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean)
+    ? process.env.CORS_ORIGIN.split(",")
+          .map((o) => o.trim().replace(/\/+$/, ""))
+          .filter(Boolean)
     : null;
 
 app.use(
     cors({
         origin: (origin, callback) => {
-            if (!allowedOrigins || !origin || allowedOrigins.includes(origin)) {
+            const normalizedOrigin = origin ? origin.replace(/\/+$/, "") : origin;
+            if (!allowedOrigins || !normalizedOrigin || allowedOrigins.includes(normalizedOrigin)) {
                 return callback(null, true);
             }
             return callback(new Error("Origin not allowed by CORS"));
